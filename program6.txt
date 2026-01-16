@@ -1,0 +1,57 @@
+program 6
+
+#include <stdio.h> 
+#include <stdlib.h>
+#define MAX 3
+char cq[MAX]; 
+int f = -1, r = -1;
+void insert(char x){
+if ((r + 1) % MAX == f)
+printf("\n\n~~Circular Queue Overflow~~"); 
+else{
+if (f == -1) f = r = 0;
+else r = (r + 1) % MAX; 
+cq[r] = x;
+}
+}
+void delete(){
+if (f == -1)
+printf("\n\n~~Circular Queue Underflow~~"); 
+else{
+printf("\n\nDeleted element from the queue is: %c 
+", cq[f]);
+if (f == r) f = r = -1;
+else f = (f + 1) % MAX;
+}
+}
+void display(){ 
+if (f == -1){
+printf("\n\nCircular Queue Empty"); 
+return;
+}
+printf("\nCircular Queue contents are:\nFront[%d]-> 
+", f);
+for (int i = f; i != r; i = (i + 1) % MAX) 
+printf(" %c", cq[i]);
+printf(" %c <-[%d]Rear", cq[r], r);
+}
+int main(){
+int ch; char x; 
+while (1){
+printf("\n\n~~Main Menu~~\n==> 1. Insertion and 
+Overflow Demo\n==> 2. Deletion and Underflow 
+Demo\n==> 3. Display\n==> 4. Exit\nEnter Your Choice: 
+");
+scanf("%d", sch);
+while(getchar()!= '\n'); // buffer clear
+if (ch == 1){
+printf("\n\nEnter the elementto be inserted:"); 
+scanf("%c", sx);
+insert(x);
+}
+else if (ch == 2) delete(); 
+else if(ch == 3) display(); 
+else if (ch == 4) exit(0);
+else printf("\n\nPlease enter a valid choice");
+}
+}

@@ -1,0 +1,84 @@
+Program 9
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+struct node {
+    int coef, px, py, pz;
+    struct node *link;
+};
+struct node* create() {
+    struct node *h = (struct node*)malloc(sizeof(struct node));
+    h->link = h;
+    return h;
+}
+void insert(struct node *h, int c, int x, int y, int z) {
+    struct node *t = (struct node*)malloc(sizeof(struct node));
+    t->coef = c; t->px = x; t->py = y; t->pz = z;
+    t->link = h->link;
+    h->link = t;
+}
+void readPoly(struct node *h) {
+    int n, c, x, y, z;
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        printf("Enter coef px py pz: ");
+        scanf("%d%d%d%d", &c, &x, &y, &z);
+        insert(h, c, x, y, z);
+    }
+}
+
+void display(struct node *h) {
+    struct node *p = h->link;
+    while (p != h) {
+        printf("%+dx^%dy^%dz^%d ", p->coef, p->px, p->py, p->pz);
+        p = p->link;
+    }
+    printf("\n");
+}
+void evaluate(struct node *h, int x, int y, int z) {
+    int sum = 0;
+    struct node *p = h->link;
+    while (p != h) {
+        sum += p->coef * pow(x, p->px) * pow(y, p->py) * pow(z, p->pz);
+        p = p->link;
+    }
+    printf("Polynomial Value = %d\n", sum);
+}
+
+struct node* addPoly(struct node *p1, struct node *p2) {
+    struct node *p, *q, *res = create();
+    p = p1->link;
+    while (p != p1) {
+        q = p2->link;
+        while (q != p2) {
+            if (p->px==q->px && p->py==q->py && p->pz==q->pz) {
+                insert(res, p->coef + q->coef, p->px, p->py, p->pz);
+                break;
+            }
+            q = q->link;
+        }
+        p = p->link;
+    }
+    return res;
+}
+
+int main() {
+    struct node *P = create(), *P1 = create(), *P2 = create(), *PSUM;
+    int x, y, z;
+ printf("\nEnter Polynomial P(x,y,z)\n");
+    readPoly(P);
+printf("Enter x y z values: ");
+    scanf("%d%d%d", &x, &y, &z);
+    evaluate(P, x, y, z);
+ printf("\nEnter Polynomial 1\n");
+    readPoly(P1);
+    printf("Enter Polynomial 2\n");
+    readPoly(P2);
+PSUM = addPoly(P1, P2);
+ printf("\nPolynomial Sum:\n");
+    display(PSUM);
+ return 0;
+}
+

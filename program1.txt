@@ -1,0 +1,45 @@
+program1
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct day {
+char *dayName;     
+int date;          
+char *activity;   
+};
+struct day *calendar;
+void create() {
+int i;
+calendar = (struct day *)malloc(7 * sizeof(struct day));
+for (i = 0; i < 7; i++) {  
+    calendar[i].dayName = (char *)malloc(20 * sizeof(char));  
+    calendar[i].activity = (char *)malloc(50 * sizeof(char));  
+}
+}
+void read() {
+int i;
+for (i = 0; i < 7; i++) {
+printf("\nEnter Day Name, Date and Activity:\n");
+scanf("%s %d %s",
+calendar[i].dayName,
+&calendar[i].date,
+calendar[i].activity);
+}
+}
+void display() {
+int i;
+printf("\nWeekly Activity Report:\n");
+for (i = 0; i < 7; i++) {
+printf("%s  %d  %s\n",
+calendar[i].dayName,
+calendar[i].date,
+calendar[i].activity);
+}
+}
+int main() {
+create();
+read();
+display();
+return 0;
+}
